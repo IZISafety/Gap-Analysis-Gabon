@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmonisation des profils — Gabon</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:#F3F4F6;color:#111827}
+.header{background:linear-gradient(135deg,#1C2E5C 0%,#2F5496 100%);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.header-title{font-size:20px;font-weight:700}
+.header-sub{font-size:12px;opacity:.8;margin-top:2px}
+.kpi-row{display:flex;gap:12px;padding:16px 32px;background:white;border-bottom:1px solid #E5E7EB;flex-wrap:wrap}
+.kpi-card{background:#F8FAFC;border:1px solid #E5E7EB;border-radius:10px;padding:10px 18px;min-width:140px;text-align:center}
+.kpi-label{font-size:11px;color:#6B7280;font-weight:500}
+.kpi-value{font-size:22px;font-weight:700;color:#1C2E5C;margin:2px 0}
+.kpi-sub{font-size:10px;color:#9CA3AF}
+.tabs-bar{background:#fff;border-bottom:2px solid #E5E7EB;padding:0 32px;display:flex;gap:0;position:sticky;top:0;z-index:100}
+.tab-btn{padding:13px 20px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#6B7280;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;white-space:nowrap;transition:color .15s}
+.tab-btn:hover{color:#2F5496}
+.tab-btn.active{color:#2F5496;border-bottom-color:#2F5496}
+.tab-content{padding:24px 32px}
+.matrix-scroll{overflow:auto;max-height:calc(100vh - 220px);border:1px solid #ddd;border-radius:8px}
+.matrix-info{background:#EBF0FF;border-radius:8px;padding:8px 14px;font-size:12px;color:#1C2E5C;margin-bottom:12px}
+.matrix-table{border-collapse:collapse;font-size:11px}
+.matrix-table thead th{position:sticky;top:0;z-index:3;background:#1C2E5C;color:white}
+.matrix-table thead tr.hrow2 th{top:36px;z-index:2}
+.col-nature{width:160px;min-width:160px;background:#1C2E5C;color:white;font-size:11px;text-align:center;padding:8px 6px}
+.col-profile{width:180px;min-width:180px;background:#2F5496;color:white;font-size:11px;padding:8px 6px}
+.col-corner{background:#1C2E5C;border-right:2px solid #fff}
+.group-header{text-align:center;font-weight:700;color:white;padding:7px 4px;font-size:12px}
+.group-el{background:#2F5496}
+.group-doc{background:#1a4a8a}
+.col-header-th{width:80px;min-width:80px;max-width:80px;padding:5px 4px;text-align:center;font-size:10px;font-weight:600;color:white;vertical-align:middle;word-wrap:break-word;white-space:normal;line-height:1.3;border:1px solid rgba(255,255,255,.15)}
+.el-col{background:#2F5496}
+.doc-col{background:#1a4a8a}
+.nature-cell{background:#EBF0FF;font-weight:700;font-size:11px;color:#1C2E5C;text-align:center;vertical-align:middle;border:1px solid #ccc;padding:5px 6px;width:160px;min-width:160px}
+.nature-single{}
+.nature-first{border-bottom:none!important;vertical-align:top;padding-top:8px}
+.fonction-cell{background:#F5F8FF;font-size:11px;font-weight:600;color:#1C2E5C;vertical-align:middle;border:1px solid #ccc;padding:5px 8px;width:180px;min-width:180px}
+.check{text-align:center;color:#1C6B52;font-weight:700;font-size:13px;border:1px solid #e0e0e0;padding:4px 2px;background:#E8F8F1;width:80px}
+.dash{text-align:center;color:#ddd;border:1px solid #f0f0f0;padding:4px 2px;font-size:12px;background:white;width:80px}
+.table-wrapper{overflow-x:auto;border-radius:8px;border:1px solid #E5E7EB}
+.data-table{border-collapse:collapse;width:100%;font-size:12px}
+.data-table thead th{background:#1C2E5C;color:white;padding:10px;text-align:left;font-size:11px;white-space:nowrap;position:sticky;top:0;z-index:10;cursor:pointer;user-select:none}
+.data-table thead th:hover{background:#2F5496}
+.data-table tbody tr:nth-child(even){background:#F8FAFC}
+.data-table tbody tr:hover{background:#EBF0FF}
+.data-table td{border-bottom:1px solid #E5E7EB;padding:8px 10px;vertical-align:middle}
+.num{text-align:center;font-weight:600}
+.text-green{color:#15803D}.text-red{color:#DC2626}
+.search-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.search-bar input{padding:8px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;min-width:240px;outline:none;font-family:inherit}
+.search-bar input:focus{border-color:#2F5496;box-shadow:0 0 0 2px rgba(47,84,150,.15)}
+.search-bar select{padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;font-family:inherit;outline:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.badge-high{background:#FDDCDC;color:#991B1B}
+.badge-med{background:#FEF3C7;color:#92400E}
+.badge-low{background:#DBEAFE;color:#1E40AF}
+.badge-ok{background:#B7E1CD;color:#14532D}
+.gauge-wrap{display:flex;align-items:center;gap:8px;min-width:110px}
+.gauge-track{flex:1;height:7px;background:#E5E7EB;border-radius:4px;overflow:hidden}
+.gauge-bar{height:7px;border-radius:4px;min-width:2px}
+.gauge-lbl{font-size:11px;font-weight:600;color:#374151;min-width:32px}
+.chips-cell{max-width:220px}
+.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;margin:2px 2px 2px 0;white-space:nowrap}
+.chip-add{background:#FDDCDC;color:#991B1B;border:1px solid #FCA5A5}
+.chip-rem{background:#B7E1CD;color:#14532D;border:1px solid #86EFAC}
+.none-chip{color:#ccc;font-size:12px}
+.src-cell{font-size:10px;color:#555;width:175px;min-width:150px;max-width:210px;word-wrap:break-word;white-space:normal;border-bottom:1px solid #E5E7EB;padding:6px 8px;vertical-align:middle}
+.pct-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700}
+.pct-high{background:#FDDCDC;color:#991B1B}
+.pct-med{background:#FEF3C7;color:#92400E}
+.pct-low{background:#B7E1CD;color:#14532D}
+.info-banner{background:#EBF0FF;border-left:4px solid #2F5496;border-radius:0 8px 8px 0;padding:10px 16px;font-size:12px;color:#1C2E5C;margin-bottom:16px;line-height:1.6}
+.synth-wrap{max-width:780px;margin:0 auto}
+.synth-card{background:white;border-radius:12px;border:1px solid #E5E7EB;padding:28px 32px;margin-bottom:20px}
+.synth-card-title{font-size:13px;font-weight:700;color:#1C2E5C;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #EBF0FF}
+.synth-profile-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #F3F4F6}
+.synth-profile-row:last-child{border-bottom:none}
+.synth-profile-name{font-weight:700;font-size:13px;color:#111827;min-width:220px}
+.synth-profile-detail{font-size:12px;color:#374151;flex:1;line-height:1.5}
+.synth-tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;margin-right:6px;white-space:nowrap}
+.tag-urgent{background:#FDDCDC;color:#991B1B}
+.synth-pending-item{background:#FFFBEB;border-left:3px solid #F59E0B;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:10px;font-size:12px;line-height:1.6}
+.synth-pending-item strong{color:#92400E;display:block;margin-bottom:2px}
+.synth-footer{background:#F0F4FF;border-radius:8px;padding:12px 16px;font-size:12px;color:#1C2E5C;margin-top:4px}
+#t3 td:nth-child(1),#t3 td:nth-child(2),#t3 td:nth-child(3){position:sticky;z-index:2;background:#fff}
+#t3 tbody tr:nth-child(even) td:nth-child(1),#t3 tbody tr:nth-child(even) td:nth-child(2),#t3 tbody tr:nth-child(even) td:nth-child(3){background:#F8FAFC}
+#t3 tbody tr:hover td:nth-child(1),#t3 tbody tr:hover td:nth-child(2),#t3 tbody tr:hover td:nth-child(3){background:#EBF0FF}
+#t3 td:nth-child(1),#t3 th:nth-child(1){left:0;min-width:150px}
+#t3 td:nth-child(2),#t3 th:nth-child(2){left:150px;min-width:170px}
+#t3 td:nth-child(3),#t3 th:nth-child(3){left:320px;min-width:160px}
+#t3 th:nth-child(1),#t3 th:nth-child(2),#t3 th:nth-child(3){position:sticky;z-index:11;background:#1C2E5C}
+#t3 td:nth-child(1){border-right:1px solid #E5E7EB}
+#t3 td:nth-child(3){border-right:2px solid #cbd5e1}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="header-title">Harmonisation des profils utilisateurs — Gabon</div>
+    <div class="header-sub">IZI Safety · Analyse d'écart filiale · 2026</div>
+  </div>
+</div>
+<div class="kpi-row">
+  <div class="kpi-card"><div class="kpi-label">Entreprises</div><div class="kpi-value">29</div><div class="kpi-sub">sur la plateforme</div></div>
+  <div class="kpi-card"><div class="kpi-label">Utilisateurs</div><div class="kpi-value">379</div><div class="kpi-sub">après exclusion PTW</div></div>
+  <div class="kpi-card"><div class="kpi-label">Conformité moyenne</div><div class="kpi-value" style="color:#F59E0B">62%</div><div class="kpi-sub">moyenne par profil</div></div>
+  <div class="kpi-card"><div class="kpi-label">Profils locaux</div><div class="kpi-value">23</div><div class="kpi-sub">270 conformes · 196 non conformes</div></div>
+</div>
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab(0)">Matrice harmonisée</button>
+  <button class="tab-btn" onclick="switchTab(1)">Impact par entreprise</button>
+  <button class="tab-btn" onclick="switchTab(2)">Impact par profil</button>
+  <button class="tab-btn" onclick="switchTab(3)">Analyse d'impact détaillée</button>
+  <button class="tab-btn" onclick="switchTab(4)">Synthèse</button>
+</div>
+<div class="tab-content" id="tab0" style="display:block">
+  <div class="matrix-info">📋 Matrice de référence HQ — 56 profils · 11 e-learnings · 22 documents</div>
+  <div class="matrix-scroll"><table class="matrix-table">
+  <thead>
+    <tr class="hrow1">
+      <th class="col-corner" style="top:0"></th><th class="col-corner" style="top:0"></th>
+      <th colspan="11" class="group-header group-el">E-learnings</th>
+      <th colspan="22" class="group-header group-doc">Documents / Habilitations</th>
+    </tr>
+    <tr class="hrow2">
+      <th class="col-nature">Nature des travaux</th>
+      <th class="col-profile">Profil HQ</th>
+      <th class="col-header-th el-col">Comportements</th><th class="col-header-th el-col">Règles d'or</th><th class="col-header-th el-col">Equipements de protection</th><th class="col-header-th el-col">Travaux en espace confiné</th><th class="col-header-th el-col">Consignation</th><th class="col-header-th el-col">Consignation mécanique</th><th class="col-header-th el-col">Travaux de fouille et d'excavation</th><th class="col-header-th el-col">Travaux en hauteur</th><th class="col-header-th el-col">Travaux à chaud</th><th class="col-header-th el-col">Opérations de levage</th><th class="col-header-th el-col">Gestion des travaux</th><th class="col-header-th doc-col">ID</th><th class="col-header-th doc-col">déclaration d'aptitude médicale</th><th class="col-header-th doc-col">habilitation électrique</th><th class="col-header-th doc-col">habilitation consignation mécanique</th><th class="col-header-th doc-col">caces ou équivalent chariot élévateur</th><th class="col-header-th doc-col">caces ou équivalent grue</th><th class="col-header-th doc-col">caces ou équivalent pont élévateur</th><th class="col-header-th doc-col">formation spécialisée elingueur</th><th class="col-header-th doc-col">formation spécialisée pompier</th><th class="col-header-th doc-col">formation spécialisée secouriste</th><th class="col-header-th doc-col">formation spécialisée mesure gaz</th><th class="col-header-th doc-col">Permis poid lourd</th><th class="col-header-th doc-col">habilitation soudeur</th><th class="col-header-th doc-col">habilitation engin de chantier</th><th class="col-header-th doc-col">habilitation travaux en espace confine</th><th class="col-header-th doc-col">Habilitation Zone Atex</th><th class="col-header-th doc-col">habilitation PEMP</th><th class="col-header-th doc-col">habilitation travaux en hauteur</th><th class="col-header-th doc-col">habilitation monteur/ démonteur échafaudage</th><th class="col-header-th doc-col">Formation pompage</th><th class="col-header-th doc-col">Formation nettoyage HP</th><th class="col-header-th doc-col">habilitation vérificateur échafaudage</th>
+    </tr>
+  </thead>
+  <tbody><tr><td class="nature-cell nature-first" rowspan="2">Activité maritime</td><td class="fonction-cell">Maître d'ammarage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Plongeur</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Climatisation / Froid</td><td class="fonction-cell">Technicien HVAC</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="3">Construction Métallique / Piping / Cuve</td><td class="fonction-cell">Technicien construction métallique</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Technicien de barémage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Technicien de sablage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Contrôle - Supervision</td><td class="fonction-cell">Superviseur contractant</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Superviseur TE</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="3">Travaux sur système alimentés en énergie électrique</td><td class="fonction-cell">Électricien</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Responsable / superviseur travaux éléctrique</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Intervenant sur panneaux solaires</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Gardiennage / Nettoyage</td><td class="fonction-cell">Gardiennage / Nettoyage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="5">Génie civil et autres travaux</td><td class="fonction-cell">Jardinier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Opérateur travaux</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Peintre</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Plombier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Magasinier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Hydrocurage - Pompage</td><td class="fonction-cell">Chef de bord de pompage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Opérateur de pompage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Installation télécom & IT</td><td class="fonction-cell">Technicien télécom & IT</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="5">Levage et manutention</td><td class="fonction-cell">Chef de manuvre levage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Cariste</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Grutier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Pontier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Élingueur</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Lutte contre incendie</td><td class="fonction-cell">Pompier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Secours à personne</td><td class="fonction-cell">Secouriste</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Maintenance</td><td class="fonction-cell">Technicien maintenance électromécanique</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Technicien maintenance</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Nettoyage / Dégazage</td><td class="fonction-cell">Technicien nettoyage / dégazage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Nettoyage HP</td><td class="fonction-cell">Chef de bord haute pression</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Opérateur haute pression</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Production / Usine</td><td class="fonction-cell">Responsable de production</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="4">Station service</td><td class="fonction-cell">Gérant de station COCO</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Chef de piste / pompiste de station COCO</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Gérant de station COCO</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Chef de piste / pompiste de station CODO / DODO</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Transport</td><td class="fonction-cell">Chauffeur poids lourd</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Chauffeur véhicule léger</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux à chaud</td><td class="fonction-cell">Soudeur</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Travaux de fouille</td><td class="fonction-cell">Superviseur travaux d'excavation</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Conducteur d'engin d'excavation</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="2">Travaux en espace confiné</td><td class="fonction-cell">Opérateur de stratification</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Surveillant espace confiné</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-first" rowspan="3">Travaux en hauteur</td><td class="fonction-cell">Conducteur / opérateur PEMP</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Monteur / démonteur échafaudage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="fonction-cell">Vérificateur échafaudage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td></tr>
+<tr><td class="nature-cell nature-single">Travaux sur systèmes alimentés en énergie</td><td class="fonction-cell">Opérateur consignation mécanique</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux en espace confiné</td><td class="fonction-cell">Intervenant en espace confiné</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux en hauteur</td><td class="fonction-cell">Intervenant travaux en hauteur</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux de fouille</td><td class="fonction-cell">Intervenant travaux de fouille</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux à chaud</td><td class="fonction-cell">Intervenant travaux à chaud</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux sur système alimentés en énergie électrique</td><td class="fonction-cell">Intervenant sur ou à proximité de systèmes électriques</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux sur système alimentés en énergie mécanique</td><td class="fonction-cell">Intervenant sur ou à proximité de systèmes alimentés en énergies autres qu'électrique</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux à chaud</td><td class="fonction-cell">Intervenant en zone ATEX</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr>
+<tr><td class="nature-cell nature-single">Travaux de levage</td><td class="fonction-cell">Intervenant travaux de levage</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✓</td><td class="dash">·</td><td class="check">✓</td><td class="check">✓</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td></tr></tbody>
+  </table></div>
+</div>
+<div class="tab-content" id="tab1" style="display:none">
+  <div class="info-banner">Utilisateurs impactés par entreprise suite à l'harmonisation. Trié par nombre d'utilisateurs total décroissant.</div>
+  <div class="search-bar"><input type="text" placeholder="Rechercher une entreprise…" oninput="filterTable('t1',this.value)"></div>
+  <div class="table-wrapper" style="max-height:calc(100vh - 260px);overflow-y:auto">
+    <table class="data-table" id="t1">
+      <thead><tr>
+        <th onclick="sortTable('t1',0)">Entreprise</th>
+        <th onclick="sortTable('t1',1)" style="text-align:right">Utilisateurs total</th>
+        <th onclick="sortTable('t1',2)" style="text-align:right">Utilisateurs impactés</th>
+        <th onclick="sortTable('t1',3)" style="text-align:right">% Impactés</th>
+        <th onclick="sortTable('t1',4)">Profils concernés</th>
+      </tr></thead>
+      <tbody><tr>
+  <td style="font-weight:600">TotalEnergies GABON</td>
+  <td class="num">73</td><td class="num">73</td>
+  <td class="num"><span class="pct-badge pct-low">100%</span></td>
+  <td style="font-size:10px;color:#555">Affiliate (42) ; Gérant (31)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">EBL ENTREPRISE BATIMENT DU LITTORAL</td>
+  <td class="num">39</td><td class="num">37</td>
+  <td class="num"><span class="pct-badge pct-low">95%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (17) ; Maçon (8) ; Chef de chantier (4) ; Peintre (3) ; HSE (2) ; Travailleur en hauteur (2) ; Plombier (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">CETIC GROUPE</td>
+  <td class="num">39</td><td class="num">9</td>
+  <td class="num"><span class="pct-badge pct-high">23%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (5) ; Chef de chantier (2) ; Maçon (1) ; Gérant (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">SOGABEL</td>
+  <td class="num">35</td><td class="num">23</td>
+  <td class="num"><span class="pct-badge pct-med">66%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (8) ; Peintre (6) ; Maçon (4) ; Plombier (2) ; Conducteur chariot élévateur (1) ; Soudeur (1) ; Gérant (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">GIEEBI</td>
+  <td class="num">30</td><td class="num">20</td>
+  <td class="num"><span class="pct-badge pct-med">67%</span></td>
+  <td style="font-size:10px;color:#555">Soudeur (8) ; HSE (7) ; Plombier (3) ; Chef de chantier (2)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">TotalEnergies</td>
+  <td class="num">23</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-high">13%</span></td>
+  <td style="font-size:10px;color:#555">Affiliate (3)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">NLS</td>
+  <td class="num">17</td><td class="num">9</td>
+  <td class="num"><span class="pct-badge pct-med">53%</span></td>
+  <td style="font-size:10px;color:#555">Peintre (6) ; Manœuvre (1) ; HSE (1) ; Soudeur (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">CODALEC</td>
+  <td class="num">16</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-high">19%</span></td>
+  <td style="font-size:10px;color:#555">Vérificateur échafaudage (1) ; Monteur échafaudage (1) ; HSE (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">FBB</td>
+  <td class="num">11</td><td class="num">8</td>
+  <td class="num"><span class="pct-badge pct-med">73%</span></td>
+  <td style="font-size:10px;color:#555">Peintre (3) ; HSE (2) ; Soudeur (2) ; Chef de chantier (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">METALCO</td>
+  <td class="num">9</td><td class="num">8</td>
+  <td class="num"><span class="pct-badge pct-low">89%</span></td>
+  <td style="font-size:10px;color:#555">Chauffeur PL (2) ; Gérant (2) ; Manœuvre (2) ; Chef de chantier (2)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">SOGAFRIC SERVICES</td>
+  <td class="num">8</td><td class="num">4</td>
+  <td class="num"><span class="pct-badge pct-med">50%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (4)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">ETABLISSEMENTS LACOUR</td>
+  <td class="num">8</td><td class="num">8</td>
+  <td class="num"><span class="pct-badge pct-low">100%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (5) ; Chauffeur PL (2) ; HSE (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">MIAG</td>
+  <td class="num">8</td><td class="num">2</td>
+  <td class="num"><span class="pct-badge pct-high">25%</span></td>
+  <td style="font-size:10px;color:#555">Soudeur (2)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">STANIG ENVIRONNEMENT</td>
+  <td class="num">8</td><td class="num">8</td>
+  <td class="num"><span class="pct-badge pct-low">100%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (4) ; Chauffeur PL (2) ; Travailleur en espace confiné (1) ; Gérant (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">EHG GABON</td>
+  <td class="num">7</td><td class="num">4</td>
+  <td class="num"><span class="pct-badge pct-med">57%</span></td>
+  <td style="font-size:10px;color:#555">Chef de chantier (3) ; Manœuvre (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">DIESEL GABON</td>
+  <td class="num">7</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-high">43%</span></td>
+  <td style="font-size:10px;color:#555">Plombier (2) ; HSE (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">POWER ON</td>
+  <td class="num">6</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-med">50%</span></td>
+  <td style="font-size:10px;color:#555">HSE (1) ; Chef de chantier (1) ; Gérant (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">Logistics Confort et Services</td>
+  <td class="num">5</td><td class="num">5</td>
+  <td class="num"><span class="pct-badge pct-low">100%</span></td>
+  <td style="font-size:10px;color:#555">Travailleur en espace confiné (4) ; Chauffeur PL (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">GADA SERVICES</td>
+  <td class="num">5</td><td class="num">4</td>
+  <td class="num"><span class="pct-badge pct-low">80%</span></td>
+  <td style="font-size:10px;color:#555">Soudeur (3) ; Gérant (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">ESIP TRAVAUX</td>
+  <td class="num">4</td><td class="num">2</td>
+  <td class="num"><span class="pct-badge pct-med">50%</span></td>
+  <td style="font-size:10px;color:#555">Soudeur (1) ; Peintre (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">SGIM GABON</td>
+  <td class="num">4</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-med">75%</span></td>
+  <td style="font-size:10px;color:#555">Manœuvre (2) ; Soudeur (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">GAT BTP</td>
+  <td class="num">4</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-med">75%</span></td>
+  <td style="font-size:10px;color:#555">Peintre (2) ; HSE (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">GEAI</td>
+  <td class="num">4</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-med">75%</span></td>
+  <td style="font-size:10px;color:#555">Affiliate (2) ; Soudeur (1)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">TotalEnergies Cameroun</td>
+  <td class="num">3</td><td class="num">3</td>
+  <td class="num"><span class="pct-badge pct-low">100%</span></td>
+  <td style="font-size:10px;color:#555">Affiliate (3)</td>
+</tr>
+<tr>
+  <td style="font-weight:600">SEMITT</td>
+  <td class="num">2</td><td class="num">0</td>
+  <td class="num"><span class="pct-badge pct-high">0%</span></td>
+  <td style="font-size:10px;color:#555"></td>
+</tr>
+<tr>
+  <td style="font-weight:600">TotalEnergies Togo</td>
+  <td class="num">1</td><td class="num">0</td>
+  <td class="num"><span class="pct-badge pct-high">0%</span></td>
+  <td style="font-size:10px;color:#555"></td>
+</tr>
+<tr>
+  <td style="font-weight:600">CASTRES Equipement</td>
+  <td class="num">1</td><td class="num">0</td>
+  <td class="num"><span class="pct-badge pct-high">0%</span></td>
+  <td style="font-size:10px;color:#555"></td>
+</tr>
+<tr>
+  <td style="font-weight:600">IPES</td>
+  <td class="num">1</td><td class="num">0</td>
+  <td class="num"><span class="pct-badge pct-high">0%</span></td>
+  <td style="font-size:10px;color:#555"></td>
+</tr>
+<tr>
+  <td style="font-weight:600">TotalEnergies France</td>
+  <td class="num">1</td><td class="num">0</td>
+  <td class="num"><span class="pct-badge pct-high">0%</span></td>
+  <td style="font-size:10px;color:#555"></td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tab-content" id="tab2" style="display:none">
+  <div class="info-banner">Niveau d'impact basé sur le nombre d'utilisateurs non conformes : Fort ≥ 20, Moyen 5–19, Faible 1–4, Aligné 0.</div>
+  <div class="search-bar">
+    <input type="text" placeholder="Rechercher un profil…" oninput="filterTable('t2',this.value)">
+    <select onchange="filterImpact('t2',this.value)">
+      <option value="">Tous les niveaux</option>
+      <option value="fort">Fort (≥20)</option><option value="moyen">Moyen (5–19)</option>
+      <option value="faible">Faible (1–4)</option><option value="aligne">Aligné (0)</option>
+    </select>
+  </div>
+  <div class="table-wrapper" style="max-height:calc(100vh - 260px);overflow-y:auto">
+    <table class="data-table" id="t2">
+      <thead><tr>
+        <th onclick="sortTable('t2',0)">Profil filiale</th><th onclick="sortTable('t2',1)">Profil HQ</th>
+        <th onclick="sortTable('t2',2)">Nature</th><th onclick="sortTable('t2',3)" style="text-align:right">Utilisateurs</th>
+        <th onclick="sortTable('t2',4)" style="min-width:140px">Conformité</th>
+        <th onclick="sortTable('t2',5)" style="text-align:right">Conformes</th>
+        <th onclick="sortTable('t2',6)" style="text-align:right">Non conformes</th>
+        <th onclick="sortTable('t2',7)">E-learnings à ajouter</th>
+        <th onclick="sortTable('t2',8)">Documents à ajouter</th>
+      </tr></thead>
+      <tbody><tr data-nonconf="35">
+  <td style="font-weight:600">Affiliate</td>
+  <td>Superviseur TE</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td class="num">54</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:35%;background:#DC2626"></div></div><span class="gauge-lbl">35%</span></div></td>
+  <td class="num text-green">19</td>
+  <td class="num text-red">35</td>
+  <td class="num">consignation mécanique</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="35">
+  <td style="font-weight:600">Gérant</td>
+  <td>Superviseur TE</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td class="num">59</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:41%;background:#DC2626"></div></div><span class="gauge-lbl">41%</span></div></td>
+  <td class="num text-green">24</td>
+  <td class="num text-red">35</td>
+  <td class="num">consignation mécanique</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="23">
+  <td style="font-weight:600">Manœuvre</td>
+  <td>Chef de manœuvre levage</td>
+  <td style="font-size:10px;color:#555">Levage et manutention</td>
+  <td class="num">53</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:57%;background:#F59E0B"></div></div><span class="gauge-lbl">57%</span></div></td>
+  <td class="num text-green">30</td>
+  <td class="num text-red">23</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="21">
+  <td style="font-weight:600">HSE</td>
+  <td>Superviseur contractant</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td class="num">44</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:52%;background:#F59E0B"></div></div><span class="gauge-lbl">52%</span></div></td>
+  <td class="num text-green">23</td>
+  <td class="num text-red">21</td>
+  <td class="num">consignation mécanique</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="17">
+  <td style="font-weight:600">Chef de chantier</td>
+  <td>Superviseur contractant</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td class="num">63</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:73%;background:#F59E0B"></div></div><span class="gauge-lbl">73%</span></div></td>
+  <td class="num text-green">46</td>
+  <td class="num text-red">17</td>
+  <td class="num">consignation mécanique;travaux en hauteur</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="12">
+  <td style="font-weight:600">Peintre</td>
+  <td>Peintre</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td class="num">22</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:45%;background:#DC2626"></div></div><span class="gauge-lbl">45%</span></div></td>
+  <td class="num text-green">10</td>
+  <td class="num text-red">12</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="11">
+  <td style="font-weight:600">Électricien</td>
+  <td>Électricien</td>
+  <td style="font-size:10px;color:#555">Travaux sur système alimentés en énergie électrique</td>
+  <td class="num">47</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:77%;background:#F59E0B"></div></div><span class="gauge-lbl">77%</span></div></td>
+  <td class="num text-green">36</td>
+  <td class="num text-red">11</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="9">
+  <td style="font-weight:600">Soudeur</td>
+  <td>Soudeur</td>
+  <td style="font-size:10px;color:#555">Travaux à chaud</td>
+  <td class="num">20</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:55%;background:#F59E0B"></div></div><span class="gauge-lbl">55%</span></div></td>
+  <td class="num text-green">11</td>
+  <td class="num text-red">9</td>
+  <td class="num">—</td>
+  <td class="num">habilitation soudeur</td>
+</tr>
+<tr data-nonconf="9">
+  <td style="font-weight:600">Technicien maintenance/construction</td>
+  <td>Technicien maintenance</td>
+  <td style="font-size:10px;color:#555">Mécanique / Automatisation / Électrotechnique</td>
+  <td class="num">27</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:67%;background:#F59E0B"></div></div><span class="gauge-lbl">67%</span></div></td>
+  <td class="num text-green">18</td>
+  <td class="num text-red">9</td>
+  <td class="num">consignation mécanique;gestion des travaux</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="7">
+  <td style="font-weight:600">Maçon</td>
+  <td>Opérateur travaux</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td class="num">15</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:53%;background:#F59E0B"></div></div><span class="gauge-lbl">53%</span></div></td>
+  <td class="num text-green">8</td>
+  <td class="num text-red">7</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="5">
+  <td style="font-weight:600">Technicien construction métallique</td>
+  <td>Technicien construction métallique</td>
+  <td style="font-size:10px;color:#555">Construction Métallique / Piping / Cuve</td>
+  <td class="num">14</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:64%;background:#F59E0B"></div></div><span class="gauge-lbl">64%</span></div></td>
+  <td class="num text-green">9</td>
+  <td class="num text-red">5</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="4">
+  <td style="font-weight:600">Chauffeur PL</td>
+  <td>Chauffeur poids lourd</td>
+  <td style="font-size:10px;color:#555">Transport</td>
+  <td class="num">8</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:50%;background:#F59E0B"></div></div><span class="gauge-lbl">50%</span></div></td>
+  <td class="num text-green">4</td>
+  <td class="num text-red">4</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="2">
+  <td style="font-weight:600">Carreleur (désactivé)</td>
+  <td>Opérateur travaux</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td class="num">3</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:33%;background:#DC2626"></div></div><span class="gauge-lbl">33%</span></div></td>
+  <td class="num text-green">1</td>
+  <td class="num text-red">2</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="2">
+  <td style="font-weight:600">Plombier</td>
+  <td>Plombier</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td class="num">12</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:83%;background:#16A34A"></div></div><span class="gauge-lbl">83%</span></div></td>
+  <td class="num text-green">10</td>
+  <td class="num text-red">2</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Conducteur chariot élévateur</td>
+  <td>Conducteur/opérateur PEMP</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td class="num">1</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:0%;background:#DC2626"></div></div><span class="gauge-lbl">0%</span></div></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">1</td>
+  <td class="num">—</td>
+  <td class="num">habilitation pemp</td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Travailleur en espace confiné</td>
+  <td>Intervenant en espace confiné</td>
+  <td style="font-size:10px;color:#555">Travaux en espace confiné</td>
+  <td class="num">10</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:90%;background:#16A34A"></div></div><span class="gauge-lbl">90%</span></div></td>
+  <td class="num text-green">9</td>
+  <td class="num text-red">1</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Travailleur en hauteur</td>
+  <td>Intervenant travaux en hauteur</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td class="num">9</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:89%;background:#16A34A"></div></div><span class="gauge-lbl">89%</span></div></td>
+  <td class="num text-green">8</td>
+  <td class="num text-red">1</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Vérificateur échafaudage</td>
+  <td>vérificateur échafaudage</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td class="num">3</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:67%;background:#F59E0B"></div></div><span class="gauge-lbl">67%</span></div></td>
+  <td class="num text-green">2</td>
+  <td class="num text-red">1</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Conducteur grue</td>
+  <td>Conducteur/opérateur PEMP</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td class="num">0</td>
+  <td><span style="color:#ccc;font-size:11px">—</span></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">0</td>
+  <td class="num">—</td>
+  <td class="num">habilitation pemp</td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Conducteur PEMP</td>
+  <td>Conducteur/opérateur PEMP</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td class="num">1</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:100%;background:#16A34A"></div></div><span class="gauge-lbl">100%</span></div></td>
+  <td class="num text-green">1</td>
+  <td class="num text-red">0</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Élingueur</td>
+  <td>Élingueur</td>
+  <td style="font-size:10px;color:#555">Levage et manutention</td>
+  <td class="num">0</td>
+  <td><span style="color:#ccc;font-size:11px">—</span></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">0</td>
+  <td class="num">—</td>
+  <td class="num">formation spécialisée élingueur</td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Métrologue</td>
+  <td>Opérateur travaux</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td class="num">0</td>
+  <td><span style="color:#ccc;font-size:11px">—</span></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">0</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Monteur échafaudage</td>
+  <td>Monteur/démonteur échafaudage</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td class="num">1</td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:100%;background:#16A34A"></div></div><span class="gauge-lbl">100%</span></div></td>
+  <td class="num text-green">1</td>
+  <td class="num text-red">0</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tab-content" id="tab3" style="display:none">
+  <div class="info-banner">Analyse complète des écarts par profil. <span class="chip chip-add">À ajouter</span> = ressource manquante. <span class="chip chip-rem">À supprimer</span> = ressource excédentaire.</div>
+  <div class="search-bar">
+    <input type="text" placeholder="Rechercher un profil…" oninput="filterTable('t3',this.value)">
+    <select onchange="filterImpact('t3',this.value)">
+      <option value="">Tous les niveaux</option>
+      <option value="fort">Fort (≥20)</option><option value="moyen">Moyen (5–19)</option>
+      <option value="faible">Faible (1–4)</option><option value="aligne">Aligné (0)</option>
+    </select>
+  </div>
+  <div class="table-wrapper" style="max-height:calc(100vh - 260px);overflow-y:auto">
+    <table class="data-table" id="t3" style="min-width:1400px">
+      <thead><tr>
+        <th onclick="sortTable('t3',0)">Profil filiale</th><th onclick="sortTable('t3',1)">Profil HQ</th>
+        <th onclick="sortTable('t3',2)">Nature</th><th onclick="sortTable('t3',3)">Impact</th>
+        <th onclick="sortTable('t3',4)" style="min-width:130px">Conformité</th>
+        <th onclick="sortTable('t3',5)" style="text-align:right">Conformes</th>
+        <th onclick="sortTable('t3',6)" style="text-align:right">Non conformes</th>
+        <th onclick="sortTable('t3',7)">E-learning HQ</th><th onclick="sortTable('t3',8)">E-learning plateforme</th>
+        <th onclick="sortTable('t3',9)">Document HQ</th><th onclick="sortTable('t3',10)">Document plateforme</th>
+        <th onclick="sortTable('t3',11)">E-learnings à ajouter</th><th onclick="sortTable('t3',12)">Documents à ajouter</th>
+        <th onclick="sortTable('t3',13)">E-learnings à supprimer</th><th onclick="sortTable('t3',14)">Documents à supprimer</th>
+      </tr></thead>
+      <tbody><tr data-nonconf="35">
+  <td style="font-weight:600">Affiliate</td>
+  <td>Superviseur TE</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td><span class="badge badge-high">Fort</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:35%;background:#DC2626"></div></div><span class="gauge-lbl">35%</span></div></td>
+  <td class="num text-green">19</td>
+  <td class="num text-red">35</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en espace confiné;consignation;consignation mécanique;travaux de fouille et d'excavation;travaux en hauteur;travaux à chaud;opérations de levage;gestion des travaux</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;gestion des travaux;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell"></td>
+  <td class="src-cell"></td>
+  <td class="chips-cell"><span class="chip chip-add">Consignation mécanique</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="35">
+  <td style="font-weight:600">Gérant</td>
+  <td>Superviseur TE</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td><span class="badge badge-high">Fort</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:41%;background:#DC2626"></div></div><span class="gauge-lbl">41%</span></div></td>
+  <td class="num text-green">24</td>
+  <td class="num text-red">35</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en espace confiné;consignation;consignation mécanique;travaux de fouille et d'excavation;travaux en hauteur;travaux à chaud;opérations de levage;gestion des travaux</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;gestion des travaux;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell"></td>
+  <td class="src-cell"></td>
+  <td class="chips-cell"><span class="chip chip-add">Consignation mécanique</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="23">
+  <td style="font-weight:600">Manœuvre</td>
+  <td>Chef de manœuvre levage</td>
+  <td style="font-size:10px;color:#555">Levage et manutention</td>
+  <td><span class="badge badge-high">Fort</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:57%;background:#F59E0B"></div></div><span class="gauge-lbl">57%</span></div></td>
+  <td class="num text-green">30</td>
+  <td class="num text-red">23</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;opérations de levage</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="21">
+  <td style="font-weight:600">HSE</td>
+  <td>Superviseur contractant</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td><span class="badge badge-high">Fort</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:52%;background:#F59E0B"></div></div><span class="gauge-lbl">52%</span></div></td>
+  <td class="num text-green">23</td>
+  <td class="num text-red">21</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en espace confiné;consignation;consignation mécanique;travaux de fouille et d'excavation;travaux en hauteur;travaux à chaud;opérations de levage;gestion des travaux</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;gestion des travaux;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">attestation employeur pour les fonctions hse;déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="chip chip-add">Consignation mécanique</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Attestation employeur pour les fonctions hse</span></td>
+</tr>
+<tr data-nonconf="17">
+  <td style="font-weight:600">Chef de chantier</td>
+  <td>Superviseur contractant</td>
+  <td style="font-size:10px;color:#555">Contrôle - Supervision</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:73%;background:#F59E0B"></div></div><span class="gauge-lbl">73%</span></div></td>
+  <td class="num text-green">46</td>
+  <td class="num text-red">17</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en espace confiné;consignation;consignation mécanique;travaux de fouille et d'excavation;travaux en hauteur;travaux à chaud;opérations de levage;gestion des travaux</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;gestion des travaux;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="chip chip-add">Consignation mécanique</span><span class="chip chip-add">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="12">
+  <td style="font-weight:600">Peintre</td>
+  <td>Peintre</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:45%;background:#DC2626"></div></div><span class="gauge-lbl">45%</span></div></td>
+  <td class="num text-green">10</td>
+  <td class="num text-red">12</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="11">
+  <td style="font-weight:600">Électricien</td>
+  <td>Électricien</td>
+  <td style="font-size:10px;color:#555">Travaux sur système alimentés en énergie électrique</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:77%;background:#F59E0B"></div></div><span class="gauge-lbl">77%</span></div></td>
+  <td class="num text-green">36</td>
+  <td class="num text-red">11</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;consignation</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation travaux électriques</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation travaux électriques</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="9">
+  <td style="font-weight:600">Soudeur</td>
+  <td>Soudeur</td>
+  <td style="font-size:10px;color:#555">Travaux à chaud</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:55%;background:#F59E0B"></div></div><span class="gauge-lbl">55%</span></div></td>
+  <td class="num text-green">11</td>
+  <td class="num text-red">9</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux à chaud</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation soudeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-add">Habilitation soudeur</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="9">
+  <td style="font-weight:600">Technicien maintenance/construction</td>
+  <td>Technicien maintenance</td>
+  <td style="font-size:10px;color:#555">Mécanique / Automatisation / Électrotechnique</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:67%;background:#F59E0B"></div></div><span class="gauge-lbl">67%</span></div></td>
+  <td class="num text-green">18</td>
+  <td class="num text-red">9</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;consignation;consignation mécanique;travaux de fouille et d'excavation;travaux en hauteur;travaux à chaud;opérations de levage;gestion des travaux</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="chip chip-add">Consignation mécanique</span><span class="chip chip-add">Gestion des travaux</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="7">
+  <td style="font-weight:600">Maçon</td>
+  <td>Opérateur travaux</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:53%;background:#F59E0B"></div></div><span class="gauge-lbl">53%</span></div></td>
+  <td class="num text-green">8</td>
+  <td class="num text-red">7</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="5">
+  <td style="font-weight:600">Technicien construction métallique</td>
+  <td>Technicien construction métallique</td>
+  <td style="font-size:10px;color:#555">Construction Métallique / Piping / Cuve</td>
+  <td><span class="badge badge-med">Moyen</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:64%;background:#F59E0B"></div></div><span class="gauge-lbl">64%</span></div></td>
+  <td class="num text-green">9</td>
+  <td class="num text-red">5</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="4">
+  <td style="font-weight:600">Chauffeur PL</td>
+  <td>Chauffeur poids lourd</td>
+  <td style="font-size:10px;color:#555">Transport</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:50%;background:#F59E0B"></div></div><span class="gauge-lbl">50%</span></div></td>
+  <td class="num text-green">4</td>
+  <td class="num text-red">4</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;permis poids lourd</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;permis de conduire poids lourd</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="2">
+  <td style="font-weight:600">Carreleur (désactivé)</td>
+  <td>Opérateur travaux</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:33%;background:#DC2626"></div></div><span class="gauge-lbl">33%</span></div></td>
+  <td class="num text-green">1</td>
+  <td class="num text-red">2</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="2">
+  <td style="font-weight:600">Plombier</td>
+  <td>Plombier</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:83%;background:#16A34A"></div></div><span class="gauge-lbl">83%</span></div></td>
+  <td class="num text-green">10</td>
+  <td class="num text-red">2</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Conducteur chariot élévateur</td>
+  <td>Conducteur/opérateur PEMP</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:0%;background:#DC2626"></div></div><span class="gauge-lbl">0%</span></div></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">1</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en hauteur</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation pemp</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation conduite chariot élevateur</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-add">Habilitation pemp</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Habilitation conduite chariot élevateur</span></td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Travailleur en espace confiné</td>
+  <td>Intervenant en espace confiné</td>
+  <td style="font-size:10px;color:#555">Travaux en espace confiné</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:90%;background:#16A34A"></div></div><span class="gauge-lbl">90%</span></div></td>
+  <td class="num text-green">9</td>
+  <td class="num text-red">1</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en espace confiné</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation travaux en espace confine</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation travaux en espace confine</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Travailleur en hauteur</td>
+  <td>Intervenant travaux en hauteur</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:89%;background:#16A34A"></div></div><span class="gauge-lbl">89%</span></div></td>
+  <td class="num text-green">8</td>
+  <td class="num text-red">1</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en hauteur</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation travaux en hauteur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation travaux en hauteur</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="1">
+  <td style="font-weight:600">Vérificateur échafaudage</td>
+  <td>vérificateur échafaudage</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td><span class="badge badge-low">Faible</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:67%;background:#F59E0B"></div></div><span class="gauge-lbl">67%</span></div></td>
+  <td class="num text-green">2</td>
+  <td class="num text-red">1</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en hauteur</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation vérificateur échafaudage</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation vérificateur échafaudage</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Conducteur grue</td>
+  <td>Conducteur/opérateur PEMP</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td><span class="badge badge-ok">Aligné</span></td>
+  <td><span style="color:#ccc;font-size:11px">—</span></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">0</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en hauteur</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation pemp</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation conduite grue</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-add">Habilitation pemp</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Habilitation conduite grue</span></td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Conducteur PEMP</td>
+  <td>Conducteur/opérateur PEMP</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td><span class="badge badge-ok">Aligné</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:100%;background:#16A34A"></div></div><span class="gauge-lbl">100%</span></div></td>
+  <td class="num text-green">1</td>
+  <td class="num text-red">0</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en hauteur</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation pemp</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation conduite pemp</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Élingueur</td>
+  <td>Élingueur</td>
+  <td style="font-size:10px;color:#555">Levage et manutention</td>
+  <td><span class="badge badge-ok">Aligné</span></td>
+  <td><span style="color:#ccc;font-size:11px">—</span></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">0</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;opérations de levage</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;formation spécialisée élingueur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-add">Formation spécialisée élingueur</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Métrologue</td>
+  <td>Opérateur travaux</td>
+  <td style="font-size:10px;color:#555">Génie civil et autres travaux</td>
+  <td><span class="badge badge-ok">Aligné</span></td>
+  <td><span style="color:#ccc;font-size:11px">—</span></td>
+  <td class="num text-green">0</td>
+  <td class="num text-red">0</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span><span class="chip chip-rem">Travaux en hauteur</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr>
+<tr data-nonconf="0">
+  <td style="font-weight:600">Monteur échafaudage</td>
+  <td>Monteur/démonteur échafaudage</td>
+  <td style="font-size:10px;color:#555">Travaux en hauteur</td>
+  <td><span class="badge badge-ok">Aligné</span></td>
+  <td><div class="gauge-wrap"><div class="gauge-track"><div class="gauge-bar" style="width:100%;background:#16A34A"></div></div><span class="gauge-lbl">100%</span></div></td>
+  <td class="num text-green">1</td>
+  <td class="num text-red">0</td>
+  <td class="src-cell">comportements;règles d'or;équipements de protection;travaux en hauteur</td>
+  <td class="src-cell">comportements;consignation;équipements de protection;opérations de levage;règles d'or;travaux à chaud;travaux de fouille et d'excavation;travaux en espace confiné;travaux en hauteur</td>
+  <td class="src-cell">document d'identité;déclaration d'aptitude médicale par l'employeur;habilitation monteur/ démonteur échafaudage</td>
+  <td class="src-cell">déclaration d'aptitude médicale par l'employeur;document d'identité;habilitation monteur/ démonteur échafaudage</td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+  <td class="chips-cell"><span class="chip chip-rem">Consignation</span><span class="chip chip-rem">Opérations de levage</span><span class="chip chip-rem">Travaux à chaud</span><span class="chip chip-rem">Travaux de fouille et d'excavation</span><span class="chip chip-rem">Travaux en espace confiné</span></td>
+  <td class="chips-cell"><span class="none-chip">—</span></td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tab-content" id="tab4" style="display:none">
+<div class="synth-wrap">
+  <div class="synth-card">
+    <div class="synth-card-title">Synthèse — Harmonisation des profils | Gabon</div>
+    <p style="font-weight:700;font-size:14px;color:#1C2E5C;margin-bottom:10px">🔴 Profils prioritaires — utilisateurs conformes à risque</p>
+    <p style="font-size:12px;color:#6B7280;margin-bottom:12px">Ces profils ont des ressources <strong>à ajouter</strong> : les utilisateurs actuellement conformes perdront leur conformité une fois ces ressources ajoutées.</p>
+<div class="synth-profile-row">
+  <div class="synth-profile-name">Chef de chantier<br><span style="font-weight:400;font-size:11px;color:#6B7280">→ Superviseur contractant</span></div>
+  <div class="synth-profile-detail"><span class="synth-tag tag-urgent">46 utilisateurs conformes à risque</span> E-learning(s) : <strong>consignation mécanique;travaux en hauteur</strong> à ajouter.</div>
+</div>
+<div class="synth-profile-row">
+  <div class="synth-profile-name">Gérant<br><span style="font-weight:400;font-size:11px;color:#6B7280">→ Superviseur TE</span></div>
+  <div class="synth-profile-detail"><span class="synth-tag tag-urgent">24 utilisateurs conformes à risque</span> E-learning(s) : <strong>consignation mécanique</strong> à ajouter.</div>
+</div>
+<div class="synth-profile-row">
+  <div class="synth-profile-name">HSE<br><span style="font-weight:400;font-size:11px;color:#6B7280">→ Superviseur contractant</span></div>
+  <div class="synth-profile-detail"><span class="synth-tag tag-urgent">23 utilisateurs conformes à risque</span> E-learning(s) : <strong>consignation mécanique</strong> à ajouter.</div>
+</div>
+<div class="synth-profile-row">
+  <div class="synth-profile-name">Affiliate<br><span style="font-weight:400;font-size:11px;color:#6B7280">→ Superviseur TE</span></div>
+  <div class="synth-profile-detail"><span class="synth-tag tag-urgent">19 utilisateurs conformes à risque</span> E-learning(s) : <strong>consignation mécanique</strong> à ajouter.</div>
+</div>
+<div class="synth-profile-row">
+  <div class="synth-profile-name">Technicien maintenance/construction<br><span style="font-weight:400;font-size:11px;color:#6B7280">→ Technicien maintenance</span></div>
+  <div class="synth-profile-detail"><span class="synth-tag tag-urgent">18 utilisateurs conformes à risque</span> E-learning(s) : <strong>consignation mécanique;gestion des travaux</strong> à ajouter.</div>
+</div>
+<div class="synth-profile-row">
+  <div class="synth-profile-name">Soudeur<br><span style="font-weight:400;font-size:11px;color:#6B7280">→ Soudeur</span></div>
+  <div class="synth-profile-detail"><span class="synth-tag tag-urgent">11 utilisateurs conformes à risque</span> Document(s) : <strong>habilitation soudeur</strong> à ajouter.</div>
+</div>
+  </div>
+  <div class="synth-card">
+    <div class="synth-card-title">🟡 Points en attente</div>
+<div class="synth-pending-item"><strong>Conducteur chariot élévateur — Aucun utilisateur conforme actuellement</strong>1 utilisateur(s) non conforme(s). Action prioritaire requise.</div>
+<div class="synth-pending-item"><strong>Conducteur grue — Aucun utilisateur actif</strong>Profil présent dans la plateforme sans utilisateurs assignés.</div>
+<div class="synth-pending-item"><strong>Élingueur — Aucun utilisateur actif</strong>Profil présent dans la plateforme sans utilisateurs assignés.</div>
+<div class="synth-pending-item"><strong>Métrologue — Aucun utilisateur actif</strong>Profil présent dans la plateforme sans utilisateurs assignés.</div>
+    <div class="synth-footer">✅ <strong>Statut global :</strong> 0 profils sans modification requise · 6 profils avec utilisateurs conformes à risque · 23 profils locaux analysés.</div>
+  </div>
+</div>
+</div>
+<div style="text-align:center;padding:16px;color:#9CA3AF;font-size:11px;background:white;border-top:1px solid #E5E7EB;margin-top:24px">
+  IZI Safety — Harmonisation des profils utilisateurs · Gabon · 2026
+</div>
+<script>
+function switchTab(n){
+  document.querySelectorAll('.tab-content').forEach(function(t,i){t.style.display=i===n?'block':'none';});
+  document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',i===n);});
+}
+function filterTable(id,q){
+  var lq=q.toLowerCase();
+  document.querySelectorAll('#'+id+' tbody tr').forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(lq)?'':'none';});
+}
+function filterImpact(id,val){
+  document.querySelectorAll('#'+id+' tbody tr').forEach(function(r){
+    var nc=parseInt(r.getAttribute('data-nonconf')||'0');
+    var ok=!val||(val==='fort'&&nc>=20)||(val==='moyen'&&nc>=5&&nc<20)||(val==='faible'&&nc>=1&&nc<5)||(val==='aligne'&&nc===0);
+    r.style.display=ok?'':'none';
+  });
+}
+var sortDirs={};
+function sortTable(id,col){
+  var tbody=document.querySelector('#'+id+' tbody');
+  var rows=Array.from(tbody.querySelectorAll('tr'));
+  var key=id+'_'+col;var asc=!sortDirs[key];sortDirs[key]=asc;
+  rows.sort(function(a,b){
+    var av=a.cells[col]?a.cells[col].textContent.trim():'';
+    var bv=b.cells[col]?b.cells[col].textContent.trim():'';
+    var an=parseFloat(av),bn=parseFloat(bv);
+    if(!isNaN(an)&&!isNaN(bn))return asc?an-bn:bn-an;
+    return asc?av.localeCompare(bv):bv.localeCompare(av);
+  });
+  rows.forEach(function(r){tbody.appendChild(r);});
+}
+</script>
+</body>
+</html>
